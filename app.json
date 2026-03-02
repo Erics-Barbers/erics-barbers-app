@@ -1,16 +1,18 @@
 {
   "expo": {
-    "name": "erics-barbers-app",
-    "slug": "erics-barbers-app",
+    "name": "Eric's Barbers",
+    "slug": "erics-barbers",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ericsbarbersapp",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "uk.co.ericsbarbers.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "uk.co.ericsbarbers.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
