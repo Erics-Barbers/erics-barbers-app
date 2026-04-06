@@ -1,56 +1,70 @@
-# Welcome to your Expo app 👋
+# Eric's Barbers Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Customer mobile application for Eric's Barbers, built with React Native, Expo, Expo Router, and TypeScript for iOS and Android.
 
-## Get started
+The repository currently contains the Expo application scaffold and UX journey design. Mobile 1.0 will provide customer and guest booking journeys; staff and administration interfaces are not part of the accepted mobile scope.
 
-1. Install dependencies
+## Architecture direction
 
-   ```bash
-   npm install
-   ```
+- Expo with Continuous Native Generation (CNG)
+- generated `ios` and `android` directories are not committed
+- native configuration belongs in Expo app configuration and config plugins
+- the app will communicate directly with the NestJS API, not the Next.js BFF
+- both guest and authenticated booking journeys are required
+- native authentication, secure token storage, and universal/app links will be introduced through their delivery tickets
+- the API-owned OpenAPI document will be the source for generated client code
 
-2. Start the app
+See the central [mobile requirements](https://github.com/Erics-Barbers/erics-barbers-docs/blob/main/Mobile%20App%20Requirements.md), [delivery roadmap](https://github.com/Erics-Barbers/erics-barbers-docs/blob/main/Mobile%20App%20Delivery%20Roadmap.md), and [ADR 0022](https://github.com/Erics-Barbers/erics-barbers-docs/blob/main/Decision%20Records/ADR%200022%20-%20Build%20A%20Customer%20Mobile%20App%20With%20React%20Native%20And%20Expo.md).
 
-   ```bash
-   npx expo start
-   ```
+## Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js 22
+- npm
+- Xcode and an iOS Simulator for iOS development
+- Android Studio, an Android SDK, Java 17, and an Android emulator for Android development
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Install
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Run
 
-### Other setup steps
+Create and install a native development build:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run ios
+npm run android
+```
 
-## Learn more
+After a development build is installed, start Metro for it with:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start --dev-client
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Running `npm run ios` or `npm run android` also performs an Expo prebuild when required. The generated native folders remain local and can be recreated from `app.json` and installed config plugins.
 
-## Join the community
+## Commands
 
-Join our community of developers creating universal apps.
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the Expo development server. |
+| `npm run ios` | Generate/build native iOS code and open the app in the simulator. |
+| `npm run android` | Generate/build native Android code and open the app in an emulator/device. |
+| `npm run web` | Run Expo's web target for development convenience; it is not the production web client. |
+| `npm run lint` | Run Expo ESLint. |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project structure
+
+```text
+src/app/                 Expo Router routes and layouts
+assets/                  Application icons and images
+app.json                 Expo and native application configuration
+Mobile App UX.excalidraw Mobile views and journey design
+```
+
+## Current status
+
+The app is scaffolded and can run as a native development build. Feature architecture and product journeys are delivered through the Mobile 1.0 backlog rather than the original Expo starter tutorial.
