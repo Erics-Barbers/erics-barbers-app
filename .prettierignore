@@ -1,0 +1,11 @@
+node_modules
+.expo
+dist
+web-build
+example
+ios
+android
+assets
+package-lock.json
+expo-env.d.ts
+*.excalidraw

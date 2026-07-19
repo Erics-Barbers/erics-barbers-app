@@ -18,15 +18,18 @@ See the central [mobile requirements](https://github.com/Erics-Barbers/erics-bar
 
 ## Prerequisites
 
-- Node.js 22
-- npm
-- Xcode and an iOS Simulator for iOS development
-- Android Studio, an Android SDK, Java 17, and an Android emulator for Android development
+The versions below are the verified local baseline.
+
+- Node.js 22.21.0 and npm 10 or later
+- iOS: Xcode (verified with 26.6), an iOS Simulator, and CocoaPods (verified with 1.17.0)
+- Android: Java 17, Android Studio with the Android SDK, and an Android emulator/AVD (verified with a Pixel 9 AVD)
+
+Confirm `java -version` reports Java 17 and `ANDROID_HOME` points at the Android SDK before building Android locally.
 
 ## Install
 
 ```bash
-npm install
+npm ci
 ```
 
 ## Run
@@ -46,22 +49,55 @@ npx expo start --dev-client
 
 Running `npm run ios` or `npm run android` also performs an Expo prebuild when required. The generated native folders remain local and can be recreated from `app.json` and installed config plugins.
 
+## Clean native generation
+
+The tracked repository does not contain `ios/` or `android/`. To verify that native projects can be reproduced from a clean checkout:
+
+```bash
+npm ci
+npx expo prebuild --clean
+npm run ios
+npm run android
+```
+
+Commit changes to `app.json` or config plugins rather than generated native files.
+
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm start` | Start the Expo development server. |
-| `npm run ios` | Generate/build native iOS code and open the app in the simulator. |
-| `npm run android` | Generate/build native Android code and open the app in an emulator/device. |
-| `npm run web` | Run Expo's web target for development convenience; it is not the production web client. |
-| `npm run lint` | Run Expo ESLint. |
+| Command                | Purpose                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `npm start`            | Start the Expo development server.                                                      |
+| `npm run ios`          | Generate/build native iOS code and open the app in the simulator.                       |
+| `npm run android`      | Generate/build native Android code and open the app in an emulator/device.              |
+| `npm run web`          | Run Expo's web target for development convenience; it is not the production web client. |
+| `npm run lint`         | Run Expo ESLint.                                                                        |
+| `npm run format`       | Apply Prettier formatting.                                                              |
+| `npm run format:check` | Check formatting without writing changes.                                               |
+| `npm run typecheck`    | Run the TypeScript compiler with no emit.                                               |
+| `npm test`             | Run the Jest test suite once.                                                           |
+| `npm run test:watch`   | Run Jest in watch mode.                                                                 |
+
+## Quality checks
+
+Run the local quality bar before opening a pull request:
+
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+```
+
+Jest uses the `jest-expo` preset, and component tests use `@testing-library/react-native`. Tests live under `src/__tests__` so Expo Router does not treat them as routes. `jest-expo`, `@react-native/jest-preset`, and `react-test-renderer` are pinned to versions compatible with Expo SDK 57 and React Native 0.86.3; update them together.
 
 ## Project structure
 
 ```text
 src/app/                 Expo Router routes and layouts
+src/__tests__/           Jest tests
 assets/                  Application icons and images
 app.json                 Expo and native application configuration
+.prettierignore          Files excluded from Prettier checks
 Mobile App UX.excalidraw Mobile views and journey design
 ```
 
